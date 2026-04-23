@@ -232,17 +232,16 @@ Nyx::writePlotFile (const std::string& dir,
     //
     if (derive_names.size() > 0)
     {
-      for (std::list<DeriveRec>::const_iterator it = derive_lst.dlist().begin();
-           it != derive_lst.dlist().end(); ++it)
+      for (const auto& derive_name : derive_names)
         {
-            varnames.push_back(it->name());
-            const auto& derive_dat = derive(it->name(), cur_time, nGrow);
+            varnames.push_back(derive_name);
+            const auto& derive_dat = derive(derive_name, cur_time, nGrow);
             MultiFab::Copy(plotMF, *derive_dat, 0, cnt, 1, nGrow);
             cnt++;
         }
     }
 
-    WriteSingleLevelPlotfileHDF5(dir_final,
+    WriteSingleLevelPlotfileHDF5MultiDset(dir_final,
                           plotMF, varnames,
                           Geom(), cur_time, nStep());
 //                          const std::string &versionName,

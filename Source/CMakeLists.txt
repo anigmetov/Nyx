@@ -15,6 +15,9 @@ target_compile_definitions( nyxcore PUBLIC CRSEGRNDOMP) # Coarse grid OMP approa
 
 if (Nyx_HENSON)
    target_compile_definitions( nyxcore PUBLIC HENSON)
+   target_include_directories(nyxcore PUBLIC ${Nyx_HENSON_INCLUDE_DIR})
+   target_link_libraries(nyxcore PUBLIC ${Nyx_HENSON_PMPI_LIB} ${Nyx_HENSON_LIB} ${CMAKE_DL_LIBS})
+   set_target_properties(nyxcore PROPERTIES POSITION_INDEPENDENT_CODE ON)
 endif ()
 
 if (Nyx_GRAVITY)

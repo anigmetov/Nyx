@@ -80,6 +80,9 @@ cmake_dependent_option(Nyx_GIMLET "" NO "Nyx_MPI;Nyx_OMP" NO)
 option( Nyx_CONST_SPECIES "Don't evolve H and He, treat them as constant" ON)
 option( Nyx_CGS   "Evolve quantities in CGS units instead of code units" NO)
 option( Nyx_REEBER             "" NO)
+option( Nyx_HENSON "Build Nyx with Henson hooks enabled" OFF)
+set(Nyx_HENSON_BUILD_DIR "${PROJECT_SOURCE_DIR}/../henson/build_otf" CACHE PATH "Path to the local Henson build directory")
+set(Nyx_HENSON_INCLUDE_DIR "${PROJECT_SOURCE_DIR}/../henson/include" CACHE PATH "Path to Henson headers")
 
 #  These two are only really used by LyA_Neutrinos
 option( Nyx_NEUTRINO_PARTICLES "" NO)
@@ -121,6 +124,24 @@ set(Nyx_PARTICLES YES CACHE INTERNAL "Enable particles (should always be on)")
 
 if (Nyx_GPU_BACKEND STREQUAL CUDA)
     enable_language(CUDA)
+endif ()
+
+if (Nyx_HENSON)
+   find_path(Nyx_HENSON_INCLUDE_DIR
+      NAMES henson/context.h
+      HINTS ${Nyx_HENSON_INCLUDE_DIR} ${PROJECT_SOURCE_DIR}/../henson/include
+      REQUIRED
+      NO_DEFAULT_PATH)
+   find_library(Nyx_HENSON_LIB
+      NAMES henson
+      HINTS ${Nyx_HENSON_BUILD_DIR}
+      REQUIRED
+      NO_DEFAULT_PATH)
+   find_library(Nyx_HENSON_PMPI_LIB
+      NAMES henson-pmpi
+      HINTS ${Nyx_HENSON_BUILD_DIR}
+      REQUIRED
+      NO_DEFAULT_PATH)
 endif ()
 
 ##############################################################################
